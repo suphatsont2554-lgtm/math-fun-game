@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คณิตคิดสนุก - Math Fun Game</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#4f46e5" />
+  <style>
+    :root {
+      --bg-1: #eef2ff;
+      --bg-2: #fdf4ff;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+      --border: #e2e8f0;
+      --shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", Roboto, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at top left, var(--bg-1), transparent 55%),
+                  radial-gradient(circle at bottom right, var(--bg-2), transparent 55%),
+                  #f8fafc;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 40px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #7c3aed);
+      color: #fff;
+      font-size: 22px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.25);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .grid-modes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .choice-btn {
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 13px 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .choice-btn .sym {
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    .choice-btn.active {
+      border-color: var(--primary);
+      background: #eef2ff;
+      color: var(--primary-dark);
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.14);
+    }
+
+    .row-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .pill-btn {
+      flex: 1;
+      min-width: 110px;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn.active {
+      border-color: var(--primary);
+      background: #eef2ff;
+      color: var(--primary-dark);
+    }
+
+    .best-box {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      font-size: 0.9rem;
+    }
+
+    .best-box strong {
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+    }
+
+    .start-btn {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 20px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), #6d28d9);
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(79, 70, 229, 0.28);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .start-btn:hover {
+      opacity: 0.96;
+    }
+
+    .start-btn:active {
+      transform: scale(0.99);
+    }
+
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .hud-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .hud-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .hud-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .hud-val.danger {
+      color: var(--danger);
+    }
+
+    .question-box {
+      background: linear-gradient(180deg, #f8fafc, #eef2ff);
+      border: 1px solid #dbeafe;
+      border-radius: 20px;
+      padding: 28px 16px;
+      text-align: center;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .meta-tag {
+      display: inline-block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin: 4px 0;
+    }
+
+    .feedback {
+      min-height: 28px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .feedback.ok {
+      color: var(--success);
+    }
+
+    .feedback.bad {
+      color: var(--danger);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .opt-btn {
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 16px 12px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .opt-key {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 2px 7px;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .play-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+    }
+
+    .secondary-btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .secondary-btn.end {
+      border-color: #fecaca;
+      background: #fef2f2;
+      color: var(--danger);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-card .num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .stat-card .lbl {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .review-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .review-item {
+      border: 1px solid #fecaca;
+      background: #fff5f5;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .review-item strong {
+      color: var(--danger);
+    }
+
+    .review-item .explain {
+      color: #334155;
+      margin-top: 4px;
+      font-size: 0.85rem;
+    }
+
+    .pause-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 20;
+    }
+
+    .pause-overlay.show {
+      display: flex;
+    }
+
+    .pause-box {
+      background: #fff;
+      border-radius: 22px;
+      padding: 26px 22px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 520px) {
+      .hud {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-badge">＋×</div>
+        <div>
+          <h1>คณิตคิดสนุก</h1>
+          <p>ฝึกคิดเลขไว ลับสมองทุกวัน</p>
+        </div>
+      </div>
+      <button id="soundToggle" class="icon-btn" type="button" aria-label="เปิดหรือปิดเสียง">
+        <span id="soundIcon">🔊</span>
+        <span id="soundText">เปิดเสียง</span>
+      </button>
+    </div>
+
+    <!-- หน้าตั้งค่าก่อนเล่น -->
+    <section id="setupScreen" class="card">
+      <p class="section-title">1. เลือกโหมดการคำนวณ</p>
+      <div class="grid-modes" id="modeGroup">
+        <button class="choice-btn active" data-mode="add" type="button"><span class="sym">＋</span>บวก</button>
+        <button class="choice-btn" data-mode="sub" type="button"><span class="sym">－</span>ลบ</button>
+        <button class="choice-btn" data-mode="mul" type="button"><span class="sym">×</span>คูณ</button>
+        <button class="choice-btn" data-mode="div" type="button"><span class="sym">÷</span>หาร</button>
+        <button class="choice-btn" data-mode="mix" type="button"><span class="sym">✦</span>รวมมิตร</button>
+      </div>
+
+      <p class="section-title">2. เลือกระดับความยาก</p>
+      <div class="row-pills" id="diffGroup">
+        <button class="pill-btn active" data-diff="easy" type="button">ง่าย</button>
+        <button class="pill-btn" data-diff="medium" type="button">ปานกลาง</button>
+        <button class="pill-btn" data-diff="hard" type="button">ยาก (2 ขั้นตอน)</button>
+      </div>
+
+      <p class="section-title">3. เลือกรูปแบบการเล่น</p>
+      <div class="row-pills" id="playStyleGroup">
+        <button class="pill-btn active" data-style="timed" type="button">แข่งกับเวลา 60 วิ</button>
+        <button class="pill-btn" data-style="chill" type="button">ฝึกฝนแบบชิลล์ๆ</button>
+      </div>
+
+      <div class="best-box">
+        <span>คะแนนสูงสุดของชุดนี้</span>
+        <strong id="bestScoreDisplay">0 คะแนน</strong>
+      </div>
+
+      <button id="startBtn" class="start-btn" type="button">เริ่มเล่นเลย</button>
+    </section>
+
+    <!-- หน้าเล่นเกม -->
+    <section id="gameScreen" class="card hidden">
+      <div class="hud">
+        <div class="hud-item">
+          <span class="hud-label">คะแนน</span>
+          <span class="hud-val" id="scoreVal">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">คอมโบ</span>
+          <span class="hud-val" id="comboVal">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">ตัวคูณ</span>
+          <span class="hud-val" id="multVal">x1</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label" id="timerLabel">เวลา</span>
+          <span class="hud-val" id="timerVal">60s</span>
+        </div>
+      </div>
+
+      <div class="question-box">
+        <div class="meta-tag" id="qMeta">ข้อที่ 1 · บวก · ง่าย</div>
+        <div class="question-text" id="questionText">12 + 8 = ?</div>
+        <div class="feedback" id="feedbackText"></div>
+      </div>
+
+      <div class="options-grid" id="optionsGrid"></div>
+
+      <div class="play-actions">
+        <button id="pauseBtn" class="secondary-btn" type="button">หยุดพัก</button>
+        <button id="finishBtn" class="secondary-btn end" type="button">จบเกม / สรุปผล</button>
+      </div>
+    </section>
+
+    <!-- หน้าสรุปผล -->
+    <section id="resultScreen" class="card hidden">
+      <h2 style="margin: 0 0 4px;">สรุปผลการเล่น</h2>
+      <p style="margin: 0; color: var(--muted); font-size: 0.9rem;" id="resultSubtitle"></p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="num" id="finalScore">0</div>
+          <div class="lbl">คะแนนรวม</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="finalAccuracy">0%</div>
+          <div class="lbl">ความแม่นยำ</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="finalCombo">0</div>
+          <div class="lbl">คอมโบสูงสุด</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="finalCounts">0 / 0</div>
+          <div class="lbl">ถูก / ตอบทั้งหมด</div>
+        </div>
+      </div>
+
+      <div id="wrongReviewSection" class="hidden">
+        <p class="section-title">ทบทวนข้อที่ตอบผิด</p>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+
+      <div style="display: flex; gap: 10px; margin-top: 20px;">
+        <button id="playAgainBtn" class="start-btn" type="button">เล่นอีกครั้ง</button>
+        <button id="backSetupBtn" class="secondary-btn" style="flex: 0 0 auto; padding: 14px 18px;" type="button">เปลี่ยนโหมด</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- หน้าต่างหยุดพัก -->
+  <div id="pauseOverlay" class="pause-overlay">
+    <div class="pause-box">
+      <h3 style="margin: 0 0 8px;">พักสายตาแป๊บหนึ่ง</h3>
+      <p style="margin: 0 0 18px; color: var(--muted); font-size: 0.9rem;">เกมหยุดชั่วคราว กดเล่นต่อเมื่อพร้อมได้เลย</p>
+      <button id="resumeBtn" class="start-btn" type="button">เล่นต่อ</button>
+    </div>
+  </div>
+
+  <script>
+    const MODE_NAMES = {
+      add: 'บวก',
+      sub: 'ลบ',
+      mul: 'คูณ',
+      div: 'หาร',
+      mix: 'รวมมิตร'
+    };
+
+    const DIFF_NAMES = {
+      easy: 'ง่าย',
+      medium: 'ปานกลาง',
+      hard: 'ยาก'
+    };
+
+    const state = {
+      mode: 'add',
+      diff: 'easy',
+      style: 'timed',
+      soundOn: true,
+      score: 0,
+      combo: 0,
+      maxCombo: 0,
+      correctCount: 0,
+      totalAnswered: 0,
+      questionNum: 0,
+      timeLeft: 60,
+      timerId: null,
+      paused: false,
+      locked: false,
+      currentQuestion: null,
+      wrongItems: []
+    };
+
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'ok') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.start(now);
+          osc.stop(now + 0.17);
+        } else {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(230, now);
+          osc.frequency.exponentialRampToValueAtTime(140, now + 0.22);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        }
+      } catch (_) {}
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function pickOne(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function storageKey() {
+      return `math_fun_best_${state.mode}_${state.diff}_${state.style}`;
+    }
+
+    function getBestScore() {
+      return Number(localStorage.getItem(storageKey()) || 0);
+    }
+
+    function saveBestScore(val) {
+      const prev = getBestScore();
+      if (val > prev) {
+        localStorage.setItem(storageKey(), String(val));
+      }
+    }
+
+    function refreshBestDisplay() {
+      document.getElementById('bestScoreDisplay').textContent = `${getBestScore()} คะแนน`;
+    }
+
+    function generateSingleOp(op, diff) {
+      let a, b, ans, expr, explain;
+
+      if (op === 'add') {
+        const max = diff === 'easy' ? 20 : diff === 'medium' ? 99 : 250;
+        const min = diff === 'easy' ? 1 : 10;
+        a = randInt(min, max);
+        b = randInt(min, max);
+        ans = a + b;
+        expr = `${a} + ${b}`;
+        explain = `${a} บวก ${b} ได้ ${ans}`;
+      } else if (op === 'sub') {
+        const max = diff === 'easy' ? 20 : diff === 'medium' ? 99 : 250;
+        const min = diff === 'easy' ? 1 : 10;
+        a = randInt(min, max);
+        b = randInt(min, a);
+        ans = a - b;
+        expr = `${a} − ${b}`;
+        explain = `${a} ลบ ${b} เหลือ ${ans}`;
+      } else if (op === 'mul') {
+        if (diff === 'easy') {
+          a = randInt(2, 9);
+          b = randInt(2, 9);
+        } else if (diff === 'medium') {
+          a = randInt(3, 12);
+          b = randInt(3, 12);
+        } else {
+          a = randInt(10, 25);
+          b = randInt(3, 12);
+        }
+        ans = a * b;
+        expr = `${a} × ${b}`;
+        explain = `${a} คูณ ${b} ได้ ${ans}`;
+      } else {
+        let divisor, quotient;
+        if (diff === 'easy') {
+          divisor = randInt(2, 9);
+          quotient = randInt(2, 9);
+        } else if (diff === 'medium') {
+          divisor = randInt(3, 12);
+          quotient = randInt(3, 12);
+        } else {
+          divisor = randInt(4, 15);
+          quotient = randInt(5, 20);
+        }
+        const dividend = divisor * quotient;
+        ans = quotient;
+        expr = `${dividend} ÷ ${divisor}`;
+        explain = `${dividend} หารด้วย ${divisor} ได้ ${ans} (เพราะ ${divisor} × ${quotient} = ${dividend})`;
+      }
+
+      return { expr, ans, explain };
+    }
+
+    function generateQuestion() {
+      const effectiveMode = state.mode === 'mix'
+        ? pickOne(['add', 'sub', 'mul', 'div'])
+        : state.mode;
+
+      if (state.diff === 'hard') {
+        const firstOp = pickOne(['add', 'sub', 'mul']);
+        const first = generateSingleOp(firstOp, 'medium');
+        const secondOp = pickOne(['add', 'sub']);
+        const delta = randInt(3, 25);
+        const ans = secondOp === 'add' ? first.ans + delta : first.ans - delta;
+        const sym2 = secondOp === 'add' ? '+' : '−';
+        const expr = `(${first.expr}) ${sym2} ${delta}`;
+        const explain = `ทำในวงเล็บก่อน: ${first.explain} แล้ว ${secondOp === 'add' ? 'บวก' : 'ลบ'} ${delta} ได้ ${ans}`;
+        return { expr, ans, explain, effectiveMode };
+      }
+
+      const single = generateSingleOp(effectiveMode, state.diff);
+      return { ...single, effectiveMode };
+    }
+
+    function buildOptions(correctAns) {
+      const set = new Set([correctAns]);
+      const spread = Math.max(4, Math.round(Math.abs(correctAns) * 0.25) + 3);
+      let guard = 0;
+
+      while (set.size < 4 && guard < 100) {
+        guard++;
+        const offset = randInt(-spread, spread);
+        if (offset === 0) continue;
+        const candidate = correctAns + offset;
+        if (candidate >= 0) {
+          set.add(candidate);
+        }
+      }
+
+      while (set.size < 4) {
+        set.add(correctAns + set.size + 1);
+      }
+
+      const arr = Array.from(set);
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function currentMultiplier() {
+      return 1 + Math.floor(state.combo / 3);
+    }
+
+    function updateHud() {
+      document.getElementById('scoreVal').textContent = state.score;
+      document.getElementById('comboVal').textContent = state.combo;
+      document.getElementById('multVal').textContent = `x${currentMultiplier()}`;
+
+      const timerLabel = document.getElementById('timerLabel');
+      const timerVal = document.getElementById('timerVal');
+      if (state.style === 'timed') {
+        timerLabel.textContent = 'เวลา';
+        timerVal.textContent = `${state.timeLeft}s`;
+        timerVal.classList.toggle('danger', state.timeLeft <= 10);
+      } else {
+        timerLabel.textContent = 'โหมด';
+        timerVal.textContent = 'ชิลล์';
+        timerVal.classList.remove('danger');
+      }
+    }
+
+    function renderQuestion() {
+      state.locked = false;
+      state.questionNum += 1;
+      const q = generateQuestion();
+      state.currentQuestion = q;
+
+      document.getElementById('qMeta').textContent =
+        `ข้อที่ ${state.questionNum} · ${MODE_NAMES[q.effectiveMode]} · ${DIFF_NAMES[state.diff]}`;
+      document.getElementById('questionText').textContent = `${q.expr} = ?`;
+      const fb = document.getElementById('feedbackText');
+      fb.textContent = '';
+      fb.className = 'feedback';
+
+      const options = buildOptions(q.ans);
+      const grid = document.getElementById('optionsGrid');
+      grid.innerHTML = '';
+
+      options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.dataset.value = String(opt);
+        btn.innerHTML = `<span class="opt-key">${idx + 1}</span><span>${opt}</span>`;
+        btn.addEventListener('click', () => handleAnswer(opt, btn));
+        grid.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(chosen, clickedBtn) {
+      if (state.locked || state.paused) return;
+      state.locked = true;
+      state.totalAnswered += 1;
+
+      const q = state.currentQuestion;
+      const isCorrect = chosen === q.ans;
+      const fb = document.getElementById('feedbackText');
+      const allBtns = Array.from(document.querySelectorAll('.opt-btn'));
+      allBtns.forEach((b) => { b.disabled = true; });
+
+      if (isCorrect) {
+        state.combo += 1;
+        state.maxCombo = Math.max(state.maxCombo, state.combo);
+        state.correctCount += 1;
+        const mult = currentMultiplier();
+        const gained = 10 * mult;
+        state.score += gained;
+        clickedBtn.classList.add('correct');
+        fb.textContent = `ถูกต้อง! +${gained} คะแนน`;
+        fb.className = 'feedback ok';
+        playTone('ok');
+      } else {
+        state.combo = 0;
+        clickedBtn.classList.add('wrong');
+        allBtns.forEach((b) => {
+          if (Number(b.dataset.value) === q.ans) {
+            b.classList.add('correct');
+          }
+        });
+        fb.textContent = `ยังไม่ถูก · คำตอบคือ ${q.ans}`;
+        fb.className = 'feedback bad';
+        playTone('bad');
+        state.wrongItems.push({
+          expr: q.expr,
+          chosen,
+          ans: q.ans,
+          explain: q.explain
+        });
+      }
+
+      updateHud();
+
+      setTimeout(() => {
+        if (state.style === 'timed' && state.timeLeft <= 0) {
+          finishGame();
+          return;
+        }
+        renderQuestion();
+      }, isCorrect ? 520 : 1150);
+    }
+
+    function startGame() {
+      clearInterval(state.timerId);
+      state.score = 0;
+      state.combo = 0;
+      state.maxCombo = 0;
+      state.correctCount = 0;
+      state.totalAnswered = 0;
+      state.questionNum = 0;
+      state.timeLeft = 60;
+      state.paused = false;
+      state.locked = false;
+      state.wrongItems = [];
+
+      document.getElementById('setupScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('hidden');
+      document.getElementById('pauseOverlay').classList.remove('show');
+
+      updateHud();
+      renderQuestion();
+
+      if (state.style === 'timed') {
+        state.timerId = setInterval(() => {
+          if (state.paused) return;
+          state.timeLeft -= 1;
+          updateHud();
+          if (state.timeLeft <= 0) {
+            finishGame();
+          }
+        }, 1000);
+      }
+    }
+
+    function finishGame() {
+      clearInterval(state.timerId);
+      state.paused = false;
+      document.getElementById('pauseOverlay').classList.remove('show');
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+
+      saveBestScore(state.score);
+      refreshBestDisplay();
+
+      const acc = state.totalAnswered > 0
+        ? Math.round((state.correctCount / state.totalAnswered) * 100)
+        : 0;
+
+      document.getElementById('resultSubtitle').textContent =
+        `โหมด${MODE_NAMES[state.mode]} · ระดับ${DIFF_NAMES[state.diff]} · คะแนนสูงสุด: ${getBestScore()}`;
+      document.getElementById('finalScore').textContent = state.score;
+      document.getElementById('finalAccuracy').textContent = `${acc}%`;
+      document.getElementById('finalCombo').textContent = state.maxCombo;
+      document.getElementById('finalCounts').textContent = `${state.correctCount} / ${state.totalAnswered}`;
+
+      const reviewSec = document.getElementById('wrongReviewSection');
+      const reviewList = document.getElementById('reviewList');
+      reviewList.innerHTML = '';
+
+      if (state.wrongItems.length > 0) {
+        reviewSec.classList.remove('hidden');
+        state.wrongItems.forEach((item) => {
+          const div = document.createElement('div');
+          div.className = 'review-item';
+          div.innerHTML = `
+            <div><strong>${item.expr}</strong> — คุณตอบ <strong>${item.chosen}</strong> (เฉลย: <strong>${item.ans}</strong>)</div>
+            <div class="explain">${item.explain}</div>
+          `;
+          reviewList.appendChild(div);
+        });
+      } else {
+        reviewSec.classList.add('hidden');
+      }
+    }
+
+    function bindGroup(groupId, attr, stateKey) {
+      const group = document.getElementById(groupId);
+      group.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn || !btn.dataset[attr]) return;
+        group.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state[stateKey] = btn.dataset[attr];
+        refreshBestDisplay();
+      });
+    }
+
+    bindGroup('modeGroup', 'mode', 'mode');
+    bindGroup('diffGroup', 'diff', 'diff');
+    bindGroup('playStyleGroup', 'style', 'style');
+
+    document.getElementById('soundToggle').addEventListener('click', () => {
+      state.soundOn = !state.soundOn;
+      document.getElementById('soundIcon').textContent = state.soundOn ? '🔊' : '🔇';
+      document.getElementById('soundText').textContent = state.soundOn ? 'เปิดเสียง' : 'ปิดเสียง';
+    });
+
+    document.getElementById('startBtn').addEventListener('click', startGame);
+    document.getElementById('playAgainBtn').addEventListener('click', startGame);
+
+    document.getElementById('backSetupBtn').addEventListener('click', () => {
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('setupScreen').classList.remove('hidden');
+      refreshBestDisplay();
+    });
+
+    document.getElementById('pauseBtn').addEventListener('click', () => {
+      if (document.getElementById('gameScreen').classList.contains('hidden')) return;
+      state.paused = true;
+      document.getElementById('pauseOverlay').classList.add('show');
+    });
+
+    document.getElementById('resumeBtn').addEventListener('click', () => {
+      state.paused = false;
+      document.getElementById('pauseOverlay').classList.remove('show');
+    });
+
+    document.getElementById('finishBtn').addEventListener('click', finishGame);
+
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('gameScreen').classList.contains('hidden')) return;
+      if (state.paused || state.locked) return;
+      const idx = ['1', '2', '3', '4'].indexOf(e.key);
+      if (idx !== -1) {
+        const btns = document.querySelectorAll('.opt-btn');
+        if (btns[idx]) {
+          btns[idx].click();
+        }
+      }
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    refreshBestDisplay();
+  </script>
+</body>
+</html>
